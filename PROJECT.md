@@ -5,7 +5,7 @@
 **Single source of truth** for what this project contains, the status of every
 feature, and what's planned. Update rule in `CLAUDE.md`.
 
-**Last updated:** 2026-09-15  
+**Last updated:** 2026-12-31  
 **Status:** V2 live on `/`; layout fixed and booking moved to Calendly (v0.2.0.0)
 
 ---
@@ -52,6 +52,8 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   ├── not-found.tsx        Custom 404
 │   ├── error.tsx            Route error boundary
 │   ├── global-error.tsx     Root-layout error boundary
+│   ├── favicon.ico          Browser tab icon (from avatar.jpg)
+│   ├── apple-icon.png       iOS home screen icon (from avatar.jpg)
 │   ├── robots.ts            robots.txt
 │   ├── sitemap.ts           sitemap.xml
 │   ├── old/                 Original profile + UI (archived at /old)
@@ -136,6 +138,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 Newest first. One-line entry per change.
 
+- 2026-12-31 — replaced the default Vercel favicon with the profile photo; added an Apple home screen icon.
 - 2026-09-15 — v0.2.0.0: fixed the root layout (no `<html>`/`<body>` was emitted and Tailwind never loaded on `/call`, `/log` or `/blog`); moved booking to Calendly and removed the custom booking system and Aria voice agent; rate limited every public API; removed the unused `/api/avatar-chat` and `/api/tts` proxies; fixed the streak calculation; added security headers, sitemap, robots, 404 and error boundaries.
 - 2026-07-17 — Renamed GENAIO venture to PeopleDrivenAI; link updated to `peopledrivenai.org` across landing + profile.
 - 2026-06-15 — **V2 LIVE** — Swapped v2 landing experience to main (`/`); original profile archived at `/old`; all routes and APIs preserved; build verified.
