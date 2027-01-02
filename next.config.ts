@@ -29,6 +29,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The essay cron reads posts from disk at request time.
+  outputFileTracingIncludes: { '/api/cron/essays': ['./content/posts/**/*'] },
   async headers() {
     // API routes set their own Cache-Control (`no-store` via lib/http.ts,
     // except /api/habits which is deliberately cacheable), so none is set here.

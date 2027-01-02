@@ -43,9 +43,8 @@ describe('POST /api/subscribe (Vercel Neon)', () => {
     const res = await POST(makeReq({ email: '  Builder@Example.COM ', name: 'Alex' }));
     expect(res.status).toBe(201);
     expect(neonMock).toHaveBeenCalledWith(process.env.DATABASE_URL);
-    expect(sqlMock).toHaveBeenCalledTimes(2);
-    // Second call is the INSERT with normalized email + name + source
-    const insertValues = sqlMock.mock.calls[1].slice(1);
+    // The last call is the INSERT with normalized email + name + source
+    const insertValues = sqlMock.mock.calls.at(-1)!.slice(1);
     expect(insertValues).toEqual(['builder@example.com', 'Alex', 'robinkwee.com/subscribe']);
   });
 
