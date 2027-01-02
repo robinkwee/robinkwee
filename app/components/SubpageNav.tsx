@@ -5,7 +5,6 @@ const NAV_ITEMS = [
   { href: '/bio', label: 'Bio' },
   { href: '/innovations', label: 'Innovations' },
   { href: '/blog', label: 'Writing' },
-  { href: '/log', label: 'Log' },
   { href: '/subscribe', label: 'Subscribe' },
 ];
 

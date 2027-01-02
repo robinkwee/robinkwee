@@ -5,25 +5,29 @@ import { SubpageNav } from '@/app/components/SubpageNav';
 export const metadata: Metadata = {
   title: 'Bio',
   description:
-    'About Robin Kwee — Manila-based entrepreneur, AI systems builder, and padel infrastructure founder.',
+    'About Robin Kwee — Manila-based builder applying AI to physical-world businesses and growing padel in the Philippines.',
 };
 
 const LENSES = [
   {
-    role: 'AI Systems Builder',
-    detail: 'Translating AI into practical, human-centered tools through PeopleDrivenAI and DigitalNuvo.',
+    role: 'AI for Real Businesses',
+    detail:
+      'Running PeopleDrivenAI and DigitalNuvo to build practical tools for Filipino businesses and practices.',
   },
   {
-    role: 'Physical-World Founder',
-    detail: 'Building PROSMASH padel clubs in Makati & Alabang and Padel League Philippines.',
+    role: 'Padel in the Philippines',
+    detail:
+      'Building PROSMASH courts in Makati and Alabang, plus Padel League PH for the local community.',
   },
   {
-    role: 'Operator & Systems Thinker',
-    detail: 'Treating courts, logistics, ecommerce, and health operations as living systems that serve people.',
+    role: 'Operations & Distribution',
+    detail:
+      'Working across ecommerce, logistics, health, and local distribution where software can remove daily headaches.',
   },
   {
-    role: 'Daily Practitioner',
-    detail: 'Tracking 365 days of showing up — shipped code, workouts, and writing in public.',
+    role: 'Writing & Sharing',
+    detail:
+      "Putting down notes on what's working, what broke, and what I'm learning as we build in Manila.",
   },
 ];
 
@@ -48,8 +52,8 @@ export default function BioPage() {
             </p>
             <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight mb-2">Robin Kwee</h1>
             <p className="text-sm text-[#a6a298]">
-              Many lenses, one focus: bringing AI into the physical world to create real value and
-              human delight.
+              Manila-based builder. Applying AI to physical-world businesses, growing padel in the
+              Philippines, and trying to build things people genuinely enjoy using.
             </p>
           </div>
         </div>
@@ -70,16 +74,15 @@ export default function BioPage() {
 
         <section className="space-y-5 text-sm sm:text-base text-[#c9c6bd] leading-relaxed mb-14">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#908d84] border-b border-white/10 pb-3">
-            The Story
+            A bit about me
           </h2>
           <p>
-            I am a Manila-based entrepreneur and builder who prefers working where software meets
-            physical reality. Across logistics, sports, health, and distribution, I have seen how
-            much human energy gets trapped in friction — repetitive coordination, disconnected
-            spreadsheets, and systems designed for yesterday.
+            I live and build in Manila. Most of my time goes into businesses where software meets
+            physical stuff: courts, clinics, inventory, delivery, and teams dealing with customers
+            face to face.
           </p>
           <p>
-            Through{' '}
+            With{' '}
             <a
               href="https://peopledrivenai.org"
               target="_blank"
@@ -97,12 +100,12 @@ export default function BioPage() {
             >
               DigitalNuvo
             </a>
-            , I work directly with business owners and teams to build AI workflows that actually
-            get used — tools that give people back their time and make their service noticeably
-            better.
+            , I work directly with founders and operators to cut out the boring, repetitive work.
+            Not to replace people, just to give them back time so they can take better care of
+            their customers.
           </p>
           <p>
-            On the physical side, I am building padel infrastructure in the Philippines through{' '}
+            On the sports side, we&apos;re building{' '}
             <a
               href="https://prosmash.ph/"
               target="_blank"
@@ -120,13 +123,13 @@ export default function BioPage() {
             >
               Padel League PH
             </a>
-            . Padel is inherently social and joyful — four people on a court, rallying within
-            minutes. Building clubs and leagues software-first lets us pair real-world community
-            with modern operational craft.
+            . Padel is easy to love because you can pick up a racket and have a fun 2v2 rally in
+            your first session. We&apos;re building the clubs, the software, and the leagues
+            together from the ground up.
           </p>
           <p>
-            My compass is simple: focus on impact, create genuine value, and build things that
-            delight people.
+            Across all of it, I try to stick to one filter: build things that create real value
+            and leave people better off than we found them.
           </p>
         </section>
 

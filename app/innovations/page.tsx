@@ -16,17 +16,18 @@ export default function InnovationsPage() {
 
       <main className="max-w-3xl mx-auto px-5 pt-14 pb-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-400 mb-4">
-          Shipped Work &amp; Living Proof
+          What we&apos;re building
         </p>
 
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] mb-4">
-          Innovations with{' '}
+          Projects with{' '}
           <span className="font-serif italic font-normal text-emerald-400">physical weight</span>.
         </h1>
 
         <p className="text-sm sm:text-base text-[#a6a298] leading-relaxed mb-12 max-w-2xl">
-          Every project here starts from the same question: who does this delight, and what real
-          friction does it remove? This page evolves continuously as new systems ship.
+          Here is what I&apos;m actively building right now. For every one of these, the test is
+          the same: who does it help, what headache does it remove, and do people actually enjoy
+          using it?
         </p>
 
         <div className="space-y-8">
@@ -63,13 +64,13 @@ export default function InnovationsPage() {
               <div className="grid sm:grid-cols-2 gap-5 mb-6">
                 <div>
                   <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#908d84] mb-1.5">
-                    Who it delights
+                    Who it&apos;s for
                   </h3>
                   <p className="text-sm text-[#c9c6bd] leading-relaxed">{item.whoItDelights}</p>
                 </div>
                 <div>
                   <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#908d84] mb-1.5">
-                    The system
+                    How it works
                   </h3>
                   <p className="text-sm text-[#c9c6bd] leading-relaxed">{item.theSystem}</p>
                 </div>
@@ -77,7 +78,7 @@ export default function InnovationsPage() {
 
               <div className="border-t border-white/10 pt-4">
                 <h3 className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#908d84] mb-2">
-                  Shipped milestones
+                  What&apos;s live
                 </h3>
                 <ul className="space-y-1.5">
                   {item.milestones.map((m) => (

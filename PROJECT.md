@@ -63,7 +63,7 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   ├── innovations/         Living venture case studies & milestones (`/innovations`)
 │   ├── subscribe/           Essay newsletter signup (`/subscribe`)
 │   ├── blog/                Blog index + dynamic [slug] + rss.xml
-│   ├── log/                 365-day activity heatmap (workouts + habits)
+│   ├── log/                 Activity heatmap (workouts + habits)
 │   ├── call/                Calendly booking page
 │   │   ├── page.tsx         Route, metadata, unconfigured fallback
 │   │   └── CalendlyEmbed.tsx   Inline widget + blocked-script fallback
@@ -96,10 +96,10 @@ What's actively in flight right now. Update when priorities shift, not just when
 Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 ### Main site
-- ✅ Landing page — animated particle scene, venture rows, thesis, 3-way collaboration pathways, contact. Intro overlay has a failsafe so a GSAP failure can never leave the page blank or scroll-locked; hidden entirely when scripting is off.
-- ✅ Vision hub pages — `/mission` (philosophy of impact, value, and delight), `/bio` (multi-lens story), `/innovations` (structured venture case studies & milestones driven by `lib/innovations.ts`), and `/subscribe` (essay list signup).
+- ✅ Landing page — animated particle scene, venture rows, thesis, writing & notes links, 3-way collaboration pathways, contact. Intro overlay has a failsafe so a GSAP failure can never leave the page blank or scroll-locked; hidden entirely when scripting is off.
+- ✅ Vision hub pages — `/mission` (how I think about impact, value, and delight), `/bio` (plain-spoken bio), `/innovations` (venture details driven by `lib/innovations.ts`), and `/subscribe` (post signup).
 - ✅ Blog — index + `/blog/[slug]` from markdown in `content/posts/` (remark + rehype + highlighting); `rss.xml`.
-- ✅ Activity log (`/log`) — 365-day heatmap of workouts + habits, Manila-local dates and streaks.
+- ✅ Activity log (`/log`) — heatmap of workouts + habits, Manila-local dates and streaks.
 - ✅ AI chat widget — Claude Haiku, Robin's persona (`lib/system-prompt.ts`), rate limited per IP.
 - ✅ Archived V1 profile at `/old`.
 
@@ -147,6 +147,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 Newest first. One-line entry per change.
 
+- 2027-01-02 — Humanized copy across `/`, `/mission`, `/bio`, `/innovations`, `/subscribe`, and `lib/system-prompt.ts`; removed "365 days of showing up" from the landing page, bio, nav, and `/log` heading.
 - 2027-01-02 — Switched `POST /api/subscribe` to Vercel Neon (`@neondatabase/serverless`) with automatic `subscribers` table creation.
 - 2027-01-02 — Added Po-Shen-inspired vision hub pages (`/mission`, `/bio`, `/innovations`, `/subscribe`), `POST /api/subscribe`, structured `lib/innovations.ts`, and 3-way collaboration pathways on the landing page.
 - 2026-12-31 — replaced the default Vercel favicon with the profile photo; added an Apple home screen icon.

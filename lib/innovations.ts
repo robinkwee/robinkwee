@@ -20,72 +20,72 @@ export const INNOVATIONS: Innovation[] = [
     slug: 'peopledrivenai',
     name: 'PeopleDrivenAI',
     category: 'AI × Business Operations',
-    tagline: 'The AI translation layer for Filipino business.',
+    tagline: 'Practical AI for Filipino businesses.',
     href: 'https://peopledrivenai.org',
     status: 'Scaling',
     whoItDelights:
-      'Business owners and frontline teams who want the leverage of AI without losing the human warmth that built their company.',
+      'Business owners and staff who want less manual busywork without losing the personal feel their customers come back for.',
     theProblem:
-      'Most AI tools are built for Silicon Valley knowledge workers, leaving physical-world operators in Southeast Asia drowning in manual spreadsheets, fragmented WhatsApp threads, and generic software that never fits how their team actually works.',
+      'Most AI tools are built for US tech teams. Meanwhile, local companies run on spreadsheets, Viber, and WhatsApp, and off-the-shelf software rarely fits how they actually operate.',
     theSystem:
-      'Custom AI workflows, operational portals, and human-in-the-loop agents tailored to Filipino enterprises — translating messy real-world operations into fast, reliable systems.',
+      "Custom portals, workflow tools, and AI assistants built around each team's real day-to-day process.",
     milestones: [
-      'Deployed production AI portals and workflow automation for Philippine client operations.',
-      'Built internal marketing and operations agent pipelines in PDAI Lab.',
+      'Running live AI portals and internal workflow tools for client operations in the Philippines.',
+      'Building and testing marketing and ops agents inside PDAI Lab.',
     ],
   },
   {
     slug: 'digitalnuvo',
     name: 'DigitalNuvo',
     category: 'AI × Ecommerce & Practice Ops',
-    tagline: 'AI systems that run your practice and commerce operations.',
+    tagline: 'AI systems that take admin work off your plate.',
     href: 'https://digitalnuvo.com/',
     status: 'Active',
     whoItDelights:
-      'Practitioners, operators, and commerce teams who would rather spend their energy serving customers than chasing admin work.',
+      "Clinic owners, practitioners, and ecommerce teams who'd rather spend their day with customers than chasing follow-ups and spreadsheets.",
     theProblem:
-      'Growing practices and distribution businesses hit an operational ceiling where every new customer adds linear manual overhead — scheduling, follow-ups, inventory, and reporting.',
+      'Once a practice or online store grows past a certain size, every new customer adds more manual coordination: booking, reminders, stock checks, and reporting.',
     theSystem:
-      'Automated operational pipelines that absorb repetitive coordination so teams can deliver faster, more personal service at scale.',
+      'Simple automated workflows that handle the repetitive follow-up and back-office tracking in the background.',
     milestones: [
-      'Live client automation deployments across healthcare and commerce workflows.',
-      'Continuous iteration on agentic back-office tooling.',
+      'Deployed live workflow automations across healthcare practices and ecommerce ops.',
+      'Actively refining back-office tools based on daily team feedback.',
     ],
   },
   {
     slug: 'prosmash',
     name: 'PROSMASH',
     category: 'Sports Infrastructure',
-    tagline: 'Padel clubs in Makati & Alabang built software-first from day one.',
+    tagline: 'Padel clubs in Makati and Alabang, built with software from day one.',
     href: 'https://prosmash.ph/',
     status: 'Scaling',
     whoItDelights:
-      'Players stepping onto a court for the first time and regulars looking for a vibrant, welcoming community in Metro Manila.',
+      'First-time players who just want a fun game and regulars looking for a great community in Metro Manila.',
     theProblem:
-      'Sports clubs traditionally run on clipboards, manual booking messages, and disconnected inventory — creating friction for players and blind spots for operators.',
+      'Most sports clubs still run on clipboards, chat messages, and manual booking sheets, which makes booking frustrating for players and messy for staff.',
     theSystem:
-      'Full-stack padel club infrastructure combining physical courts with custom software for playmaking, inventory tracking, vendor portals, retail, and investor reporting.',
+      'Real courts paired with our own software for matchmaking, shop sales, inventory, vendors, and investor reporting.',
     milestones: [
-      'Operating physical padel club locations in Makati and Alabang.',
-      'Shipped internal suite: Playmaker, Shop, Inventory Tracker, Vendor Portal, and Investor Dashboard.',
+      'Running padel clubs in Makati and Alabang.',
+      'Built our own internal tools: Playmaker, Shop, Inventory Tracker, Vendor Portal, and Investor Dashboard.',
     ],
   },
   {
     slug: 'padel-league-ph',
     name: 'Padel League PH',
     category: 'Community & Competition',
-    tagline: 'The community and competitive layer for padel in the Philippines.',
+    tagline: 'Leagues, rankings, and community for padel players in the Philippines.',
     href: 'https://padelph.com/',
     status: 'Active',
     whoItDelights:
-      'Competitive and social players across the Philippines who want fair matchups, real community, and a reason to keep showing up.',
+      'Social and competitive players who want fair games, new playing partners, and a reason to come back every week.',
     theProblem:
-      'New sports stall without an organized competitive ladder and social fabric that turns casual first-timers into lifelong players.',
+      'A new sport only sticks when players can easily find people at their level and have fun competing.',
     theSystem:
-      'Structured leagues, player rankings, and community tournaments designed to make padel the most social, accessible racket sport in the country.',
+      'Organized leagues, player ratings, and local tournaments that turn casual drop-ins into regulars.',
     milestones: [
-      'Organized recurring competitive leagues and community events across Metro Manila.',
-      'Growing national player ranking and matchmaking foundation.',
+      'Running regular leagues and community tournaments across Metro Manila.',
+      'Building out local player rankings and level-based matchmaking.',
     ],
   },
 ];

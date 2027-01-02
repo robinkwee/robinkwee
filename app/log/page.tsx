@@ -15,7 +15,7 @@ import { manilaToday } from '@/lib/manila';
 export const revalidate = 86400;
 
 export const metadata = {
-  title: '365 days of showing up',
+  title: 'Activity log',
   description: 'Daily habits: code shipped, workouts logged.',
   alternates: { canonical: '/log' },
 };
@@ -112,7 +112,7 @@ export default async function LogPage() {
           </Link>
         </div>
 
-        <h1 className="text-2xl font-semibold tracking-tight mb-1">365 days of showing up.</h1>
+        <h1 className="text-2xl font-semibold tracking-tight mb-1">Activity log</h1>
         <p className="text-gray-500 text-sm mb-8">
           Day {dayOfYear} of {year} · {fullDaysCount} full days (code + workout)
         </p>

@@ -16,18 +16,18 @@ export default function SubscribePage() {
 
       <main className="max-w-3xl mx-auto px-5 pt-14 pb-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-400 mb-4">
-          Notes &amp; Letters
+          Notes
         </p>
 
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] mb-5">
-          Hear when a new{' '}
-          <span className="font-serif italic font-normal text-emerald-400">essay</span> is out.
+          Get an email when I write{' '}
+          <span className="font-serif italic font-normal text-emerald-400">something new</span>.
         </h1>
 
         <p className="text-sm sm:text-base text-[#c9c6bd] leading-relaxed max-w-xl mb-10">
-          I write when there is something genuinely worth sharing — lessons from deploying AI into
-          real-world businesses, building padel infrastructure in the Philippines, and designing
-          systems that create real value and delight for people. Nothing else is sent to this list.
+          I only send an email when I publish a new post. Mostly notes on using AI in real
+          businesses, building padel clubs in Manila, and lessons from building things that
+          actually help people. No spam, no weekly filler.
         </p>
 
         <SubscribeForm />

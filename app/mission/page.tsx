@@ -5,42 +5,42 @@ import { SubpageNav } from '@/app/components/SubpageNav';
 export const metadata: Metadata = {
   title: 'Mission',
   description:
-    'Building AI systems in the physical world for real impact, tangible value, and genuine human delight.',
+    "Why I build what I build: using AI in physical-world businesses to create real value and make people's lives better.",
 };
 
 const PRINCIPLES = [
   {
     num: '01',
-    title: 'Direction: Delight Real People',
-    body: 'Chasing efficiency for its own sake is sterile. Technology only earns its keep when it makes a real person’s day noticeably better — a player finding a great match on a Friday night, a small team freed from hours of repetitive admin, or a founder finally seeing their business clearly.',
+    title: 'Start with the person on the other end',
+    body: "Efficiency by itself is pretty cold. A good system should feel good to use. When a player walks onto a court and already has a balanced game waiting, or a small business owner stops drowning in WhatsApp threads at 10pm, that's real value. People feel the difference right away.",
   },
   {
     num: '02',
-    title: 'Leverage: AI in the Physical World',
-    body: 'Everyone is building software for other software people. The bigger, more meaningful gap is in businesses with physical weight — sports, health, logistics, distribution, and local enterprises — where thoughtful systems create outsized value immediately.',
+    title: 'Put AI where the real world is messy',
+    body: "A lot of smart people are building software for other tech companies. Meanwhile, sports clubs, clinics, distributors, and family businesses in the Philippines still run on paper, spreadsheets, and chat groups. That's where the gap is widest, and where simple tools make an immediate dent.",
   },
   {
     num: '03',
-    title: 'Craft: Show Up & Compound',
-    body: 'Big ideas mean nothing until they survive contact with reality. The work is built in public, tested on real courts and real operations in Manila, and improved every day through discipline, curiosity, and honest feedback.',
+    title: 'Build it, use it, fix what breaks',
+    body: "I don't have much patience for pitch decks and theory. We build software for businesses we actually run and operate alongside our clients in Manila. If something is clunky, we hear about it the same afternoon and fix it.",
   },
 ];
 
 const COLLAB_WAYS = [
   {
     way: 'Way 01',
-    title: 'AI Engineers & Builders',
-    desc: 'If you want your code to touch physical operations, real customers, and measurable outcomes — not just another wrapper — let’s build together.',
+    title: 'Engineers who like shipping',
+    desc: 'If you want your work to show up in real clubs, real offices, and real businesses instead of sitting behind a slide deck, reach out.',
   },
   {
     way: 'Way 02',
-    title: 'Founders & Operators in SEA',
-    desc: 'Running a real-world business in the Philippines or Southeast Asia and want AI systems that empower your people rather than overwhelm them? Reach out through PeopleDrivenAI or DigitalNuvo.',
+    title: 'Business owners in the Philippines',
+    desc: 'If your team is stuck doing repetitive admin work every day and you want practical AI tools that fit how you already operate, talk to us at PeopleDrivenAI or DigitalNuvo.',
   },
   {
     way: 'Way 03',
-    title: 'Community, Sports & Talks',
-    desc: 'Building padel infrastructure, hosting workshops on practical AI adoption, or bringing together thoughtful builders in Manila and beyond.',
+    title: 'Padel, talks, and community',
+    desc: 'Always happy to connect around growing padel in the Philippines, running practical AI workshops, or meeting other builders in Manila.',
   },
 ];
 
@@ -51,28 +51,27 @@ export default function MissionPage() {
 
       <main className="max-w-3xl mx-auto px-5 pt-14 pb-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-400 mb-4">
-          Mission &amp; Philosophy
+          Mission
         </p>
 
         <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] mb-6">
-          Technology that creates{' '}
-          <span className="font-serif italic font-normal text-emerald-400">impact</span>,{' '}
+          Focus on <span className="font-serif italic font-normal text-emerald-400">impact</span>,{' '}
           <span className="font-serif italic font-normal text-emerald-400">value</span>, and{' '}
           <span className="font-serif italic font-normal text-emerald-400">delight</span> for real
           people.
         </h1>
 
         <p className="text-base sm:text-lg text-[#c9c6bd] leading-relaxed mb-14">
-          We are living through the fastest technological shift in history. AI can now write code,
-          coordinate logistics, and analyze operations in seconds. Yet if we only use it to optimize
-          screens and isolate people, we miss the point. The real opportunity is bringing AI into
-          the physical world — to strengthen communities, elevate everyday businesses, and delight
-          the people we serve.
+          Most AI talk right now is about speed, headcount, or whatever new model dropped this
+          week. That stuff moves fast, sure, but I care a lot more about a simpler test: did what
+          we built actually help someone today? Did it save a clinic staff member two hours of
+          chasing messages? Did it make Friday night padel smoother and more fun for a group of
+          friends? If the answer is no, the tech doesn&apos;t matter.
         </p>
 
         <section className="space-y-8 mb-16">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#908d84] border-b border-white/10 pb-3">
-            Three First Principles
+            How I think about it
           </h2>
           <div className="space-y-6">
             {PRINCIPLES.map((p) => (
@@ -92,27 +91,26 @@ export default function MissionPage() {
 
         <section className="mb-16">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#908d84] border-b border-white/10 pb-3 mb-6">
-            Why Manila, Why Now
+            Why Manila, why now
           </h2>
           <div className="space-y-4 text-sm sm:text-base text-[#c9c6bd] leading-relaxed">
             <p>
-              In emerging markets like the Philippines, legacy software never fully calcified. That
-              is an extraordinary advantage. Instead of bolting AI onto 20-year-old enterprise
-              bloat, we can design human-centered, AI-native operations from the ground up —
-              whether it is a padel club in Makati, a healthcare practice, or a distribution
-              network.
+              Most businesses here didn&apos;t spend the last twenty years buying bloated
+              enterprise software. That turns out to be a big plus. Instead of trying to glue AI
+              onto clunky old systems, we can build clean tools around how Filipino teams actually
+              work.
             </p>
             <p>
-              When a system removes friction for an operator and creates joy for a customer, trust
-              compounds. That is how a movement grows — not through hype, but through real people
-              experiencing something noticeably better and telling their friends.
+              When a tool genuinely takes work off someone&apos;s plate, or makes a customer smile,
+              word spreads fast. You don&apos;t need loud marketing when people tell their friends
+              about something that worked.
             </p>
           </div>
         </section>
 
         <section className="mb-16">
           <h2 className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#908d84] border-b border-white/10 pb-3 mb-6">
-            Let&apos;s Build Together
+            Ways we can work together
           </h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {COLLAB_WAYS.map((c) => (
