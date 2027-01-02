@@ -323,8 +323,11 @@ export default function Landing() {
           Robin Kwee <span>MNL</span>
         </a>
         <nav className="v2-nav-links" aria-label="Sections">
-          <a href="#ventures">Ventures</a>
-          <a href="#proof">Proof</a>
+          <Link href="/mission">Mission</Link>
+          <Link href="/bio">Bio</Link>
+          <Link href="/innovations">Innovations</Link>
+          <Link href="/blog">Writing</Link>
+          <Link href="/subscribe">Subscribe</Link>
           <a href="#contact">Contact</a>
         </nav>
         <div className="v2-nav-meta">
@@ -374,8 +377,17 @@ export default function Landing() {
             The bigger opportunity — taking AI into the <em>physical world</em>,
           </p>
           <p className="v2-thesis-line">
-            where the gap between what AI can do and what incumbents do is <em>massive</em>.
+            where thoughtful systems create real <em>impact</em>, <em>value</em>, and{' '}
+            <em>delight</em> for people.
           </p>
+          <div className="v2-proof-links" data-reveal>
+            <Link href="/mission" className="v2-textlink">
+              Read the mission →
+            </Link>
+            <Link href="/bio" className="v2-textlink">
+              About Robin →
+            </Link>
+          </div>
         </section>
 
         {/* MARQUEE */}
@@ -397,7 +409,9 @@ export default function Landing() {
         <section id="ventures" className="v2-ventures">
           <div className="v2-sec-head v2-mono" data-reveal>
             <span>Selected ventures</span>
-            <span>01 — 04</span>
+            <Link href="/innovations" className="v2-textlink">
+              Deep dives &amp; milestones →
+            </Link>
           </div>
           {VENTURES.map((v) => (
             <a
@@ -438,6 +452,9 @@ export default function Landing() {
               <Link href="/blog" className="v2-textlink">
                 Read the writing →
               </Link>
+              <Link href="/subscribe" className="v2-textlink">
+                Subscribe to notes →
+              </Link>
             </div>
           </div>
         </section>
@@ -450,6 +467,20 @@ export default function Landing() {
           <h2 className="v2-contact-big">
             Let&apos;s build something with <i>weight</i>.
           </h2>
+          <div className="v2-collab-grid" data-reveal>
+            <div className="v2-collab-card">
+              <span className="v2-mono">01 · Builders</span>
+              <p>AI engineers who want their code to touch physical operations and real people.</p>
+            </div>
+            <div className="v2-collab-card">
+              <span className="v2-mono">02 · Operators</span>
+              <p>Founders bringing practical AI into Filipino &amp; SEA businesses with care.</p>
+            </div>
+            <div className="v2-collab-card">
+              <span className="v2-mono">03 · Community</span>
+              <p>Padel infrastructure, talks, and workshops on thriving alongside AI.</p>
+            </div>
+          </div>
           <div data-reveal>
             <a href="mailto:robinkwee@gmail.com" className="v2-email">
               robinkwee@gmail.com

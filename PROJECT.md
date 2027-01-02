@@ -5,14 +5,14 @@
 **Single source of truth** for what this project contains, the status of every
 feature, and what's planned. Update rule in `CLAUDE.md`.
 
-**Last updated:** 2026-12-31  
-**Status:** V2 live on `/`; layout fixed and booking moved to Calendly (v0.2.0.0)
+**Last updated:** 2027-01-02  
+**Status:** V2 live on `/`; vision hub pages (`/mission`, `/bio`, `/innovations`, `/subscribe`) added in draft PR
 
 ---
 
 ## Overview
 
-- **Vision:** A living personal site that introduces Robin, surfaces what he's building (PeopleDrivenAI, DigitalNuvo, 247 Cargo), and lets visitors *talk* to an AI version of him — not just read about him.
+- **Vision:** A living intellectual home and impact hub — introducing Robin's philosophy ("AI × the Physical World" for real impact, value, and delight for people), showcasing shipped innovations (PeopleDrivenAI, DigitalNuvo, PROSMASH, Padel League PH), publishing regular essays, and inviting meaningful collaboration.
 - **Audience:** Founders, collaborators, recruiters, and friends landing on the site from LinkedIn / venture pages.
 - **Goals (now):** Keep the page fresh as ventures evolve; keep booking reliable and abuse-resistant; selectively add interactive surfaces without bloating the page.
 
@@ -57,6 +57,11 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   ├── robots.ts            robots.txt
 │   ├── sitemap.ts           sitemap.xml
 │   ├── old/                 Original profile + UI (archived at /old)
+│   ├── components/          Shared subpage chrome (`SubpageNav.tsx`)
+│   ├── mission/             Philosophy & first-principles manifesto (`/mission`)
+│   ├── bio/                 Multi-lens narrative biography (`/bio`)
+│   ├── innovations/         Living venture case studies & milestones (`/innovations`)
+│   ├── subscribe/           Essay newsletter signup (`/subscribe`)
 │   ├── blog/                Blog index + dynamic [slug] + rss.xml
 │   ├── log/                 365-day activity heatmap (workouts + habits)
 │   ├── call/                Calendly booking page
@@ -64,10 +69,12 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   │   └── CalendlyEmbed.tsx   Inline widget + blocked-script fallback
 │   └── api/
 │       ├── chat/            Claude Haiku streaming chat
-│       └── habits/          Habits read/write (Supabase)
+│       ├── habits/          Habits read/write (Supabase)
+│       └── subscribe/       Rate-limited newsletter signup (Supabase)
 ├── content/                 Markdown blog posts + `workouts.json` source
 ├── lib/
 │   ├── calendly.ts          Scheduling-link validation + embed params
+│   ├── innovations.ts       Structured venture & milestone data for `/innovations`
 │   ├── manila.ts            Manila calendar helpers
 │   ├── habits.ts            Habit grid, streaks, weekly stats
 │   ├── rate-limit.ts        Fixed-window limiter (memory / Upstash)
@@ -89,7 +96,8 @@ What's actively in flight right now. Update when priorities shift, not just when
 Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 ### Main site
-- ✅ Landing page — animated particle scene, venture rows, thesis, contact. Intro overlay has a failsafe so a GSAP failure can never leave the page blank or scroll-locked; hidden entirely when scripting is off.
+- ✅ Landing page — animated particle scene, venture rows, thesis, 3-way collaboration pathways, contact. Intro overlay has a failsafe so a GSAP failure can never leave the page blank or scroll-locked; hidden entirely when scripting is off.
+- ✅ Vision hub pages — `/mission` (philosophy of impact, value, and delight), `/bio` (multi-lens story), `/innovations` (structured venture case studies & milestones driven by `lib/innovations.ts`), and `/subscribe` (essay list signup).
 - ✅ Blog — index + `/blog/[slug]` from markdown in `content/posts/` (remark + rehype + highlighting); `rss.xml`.
 - ✅ Activity log (`/log`) — 365-day heatmap of workouts + habits, Manila-local dates and streaks.
 - ✅ AI chat widget — Claude Haiku, Robin's persona (`lib/system-prompt.ts`), rate limited per IP.
@@ -103,6 +111,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 ### APIs
 - ✅ `POST /api/chat` — rate limited, roles whitelisted, message length capped.
 - ✅ `GET /api/habits`, `POST /api/habits/workout` — year bounded; the write path uses a constant-time secret comparison.
+- ✅ `POST /api/subscribe` — rate limited, Zod email validation, upserts to Supabase `subscribers` table.
 
 ---
 
@@ -138,6 +147,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 Newest first. One-line entry per change.
 
+- 2027-01-02 — Added Po-Shen-inspired vision hub pages (`/mission`, `/bio`, `/innovations`, `/subscribe`), `POST /api/subscribe`, structured `lib/innovations.ts`, and 3-way collaboration pathways on the landing page.
 - 2026-12-31 — replaced the default Vercel favicon with the profile photo; added an Apple home screen icon.
 - 2026-09-15 — v0.2.0.0: fixed the root layout (no `<html>`/`<body>` was emitted and Tailwind never loaded on `/call`, `/log` or `/blog`); moved booking to Calendly and removed the custom booking system and Aria voice agent; rate limited every public API; removed the unused `/api/avatar-chat` and `/api/tts` proxies; fixed the streak calculation; added security headers, sitemap, robots, 404 and error boundaries.
 - 2026-07-17 — Renamed GENAIO venture to PeopleDrivenAI; link updated to `peopledrivenai.org` across landing + profile.
