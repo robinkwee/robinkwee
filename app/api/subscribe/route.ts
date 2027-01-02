@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { neon } from '@neondatabase/serverless';
 import { z } from 'zod';
 import { clientIp, json, tooManyRequests } from '@/lib/http';
 import { rateLimit, rateLimitHeaders } from '@/lib/rate-limit';
@@ -12,6 +12,10 @@ const SubscribeSchema = z.object({
 
 const LIMIT_PER_WINDOW = 5;
 const WINDOW_MS = 15 * 60 * 1000;
+
+function getDatabaseUrl(): string | undefined {
+  return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
+}
 
 export async function POST(req: Request) {
   const ip = clientIp(req);
@@ -36,33 +40,41 @@ export async function POST(req: Request) {
     return json({ error: first }, { status: 400, headers: rateLimitHeaders(rl) });
   }
 
-  const { email, name } = parsed.data;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!supabaseUrl || !supabaseKey) {
-    console.warn('[subscribe] Supabase env vars not configured; subscription not persisted.');
+  const databaseUrl = getDatabaseUrl();
+  if (!databaseUrl) {
+    console.warn('[subscribe] DATABASE_URL / POSTGRES_URL not configured; subscription not persisted.');
     return json(
       {
         error:
-          'Subscriptions are temporarily offline while storage is being configured. You can use the RSS feed at /blog/rss.xml or email robinkwee@gmail.com.',
+          'Subscriptions are temporarily offline while storage is being connected. You can use the RSS feed at /blog/rss.xml or email robinkwee@gmail.com.',
       },
       { status: 503, headers: rateLimitHeaders(rl) }
     );
   }
 
-  const supabase = createClient(supabaseUrl, supabaseKey);
-  const { error } = await supabase.from('subscribers').upsert(
-    {
-      email,
-      name: name ?? null,
-      source: 'robinkwee.com/subscribe',
-    },
-    { onConflict: 'email', ignoreDuplicates: true }
-  );
+  const { email, name } = parsed.data;
 
-  if (error) {
-    console.error('[subscribe] Supabase upsert failed:', error.message);
+  try {
+    const sql = neon(databaseUrl);
+
+    // Self-initializing schema so attaching Vercel Neon works with zero manual SQL.
+    await sql`
+      CREATE TABLE IF NOT EXISTS subscribers (
+        id BIGSERIAL PRIMARY KEY,
+        email TEXT NOT NULL UNIQUE,
+        name TEXT,
+        source TEXT,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `;
+
+    await sql`
+      INSERT INTO subscribers (email, name, source)
+      VALUES (${email}, ${name ?? null}, ${'robinkwee.com/subscribe'})
+      ON CONFLICT (email) DO NOTHING
+    `;
+  } catch (err) {
+    console.error('[subscribe] Neon insert failed:', err);
     return json(
       { error: 'Could not save your subscription right now. Please try again shortly.' },
       { status: 500, headers: rateLimitHeaders(rl) }

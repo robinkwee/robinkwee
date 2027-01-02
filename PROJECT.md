@@ -33,7 +33,7 @@ What's actively in flight right now. Update when priorities shift, not just when
 - **Stack:** Next.js 16 (App Router) + React 19, TypeScript, Tailwind CSS 4.
 - **AI:** Claude Haiku via `@ai-sdk/anthropic` + Vercel `ai` SDK for streaming, Node runtime.
 - **Booking:** Calendly (`calendly.com/robinkwee/30-minute-meeting`), embedded on `/call` via its inline widget. Calendly owns availability, confirmation email, calendar invite, Google Meet link, reminders and rescheduling — the site stores no booking data.
-- **Data:** Supabase (`@supabase/supabase-js`) for workouts behind the activity log; flat-file markdown for blog posts (`content/posts/`).
+- **Data:** Vercel Neon (`@neondatabase/serverless`) for `/subscribe` (`subscribers` table auto-created on first write); Supabase (`@supabase/supabase-js`) for workouts behind the activity log; flat-file markdown for blog posts (`content/posts/`).
 - **Rate limiting:** in-process fixed windows, backed by Upstash Redis REST when configured (`lib/rate-limit.ts`).
 - **Hosting:** Vercel.
 - **Repo:** GitHub `robinkwee/robinkwee`.
@@ -70,7 +70,7 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   └── api/
 │       ├── chat/            Claude Haiku streaming chat
 │       ├── habits/          Habits read/write (Supabase)
-│       └── subscribe/       Rate-limited newsletter signup (Supabase)
+│       └── subscribe/       Rate-limited newsletter signup (Vercel Neon)
 ├── content/                 Markdown blog posts + `workouts.json` source
 ├── lib/
 │   ├── calendly.ts          Scheduling-link validation + embed params
@@ -111,7 +111,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 ### APIs
 - ✅ `POST /api/chat` — rate limited, roles whitelisted, message length capped.
 - ✅ `GET /api/habits`, `POST /api/habits/workout` — year bounded; the write path uses a constant-time secret comparison.
-- ✅ `POST /api/subscribe` — rate limited, Zod email validation, upserts to Supabase `subscribers` table.
+- ✅ `POST /api/subscribe` — rate limited, Zod email validation, stores subscribers in Vercel Neon (`DATABASE_URL` / `POSTGRES_URL`, auto-creates `subscribers` table on first write).
 
 ---
 
@@ -147,6 +147,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 Newest first. One-line entry per change.
 
+- 2027-01-02 — Switched `POST /api/subscribe` to Vercel Neon (`@neondatabase/serverless`) with automatic `subscribers` table creation.
 - 2027-01-02 — Added Po-Shen-inspired vision hub pages (`/mission`, `/bio`, `/innovations`, `/subscribe`), `POST /api/subscribe`, structured `lib/innovations.ts`, and 3-way collaboration pathways on the landing page.
 - 2026-12-31 — replaced the default Vercel favicon with the profile photo; added an Apple home screen icon.
 - 2026-09-15 — v0.2.0.0: fixed the root layout (no `<html>`/`<body>` was emitted and Tailwind never loaded on `/call`, `/log` or `/blog`); moved booking to Calendly and removed the custom booking system and Aria voice agent; rate limited every public API; removed the unused `/api/avatar-chat` and `/api/tts` proxies; fixed the streak calculation; added security headers, sitemap, robots, 404 and error boundaries.

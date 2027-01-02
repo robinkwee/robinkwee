@@ -2,14 +2,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
 
-const upsertMock = vi.fn();
+const sqlMock = vi.fn();
+const neonMock = vi.fn(() => sqlMock);
 
-vi.mock('@supabase/supabase-js', () => ({
-  createClient: () => ({
-    from: () => ({
-      upsert: upsertMock,
-    }),
-  }),
+vi.mock('@neondatabase/serverless', () => ({
+  neon: (...args: unknown[]) => neonMock(...(args as [])),
 }));
 
 import { __resetRateLimits } from '@/lib/rate-limit';
@@ -26,42 +23,52 @@ function makeReq(body: unknown, ip = '203.0.113.10') {
   });
 }
 
-describe('POST /api/subscribe', () => {
+describe('POST /api/subscribe (Vercel Neon)', () => {
   beforeEach(() => {
     __resetRateLimits();
-    upsertMock.mockReset();
-    process.env.SUPABASE_URL = 'https://example.supabase.co';
-    process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
+    sqlMock.mockReset();
+    neonMock.mockClear();
+    process.env.DATABASE_URL = 'postgresql://user:pass@ep-example.us-east-2.aws.neon.tech/neondb';
+    delete process.env.POSTGRES_URL;
   });
 
   it('rejects invalid email addresses', async () => {
     const res = await POST(makeReq({ email: 'not-an-email' }));
     expect(res.status).toBe(400);
-    expect(upsertMock).not.toHaveBeenCalled();
+    expect(neonMock).not.toHaveBeenCalled();
   });
 
-  it('accepts valid email and normalizes case', async () => {
-    upsertMock.mockResolvedValueOnce({ error: null });
+  it('creates table if needed and inserts normalized email', async () => {
+    sqlMock.mockResolvedValue([]);
     const res = await POST(makeReq({ email: '  Builder@Example.COM ', name: 'Alex' }));
     expect(res.status).toBe(201);
-    expect(upsertMock).toHaveBeenCalledWith(
-      {
-        email: 'builder@example.com',
-        name: 'Alex',
-        source: 'robinkwee.com/subscribe',
-      },
-      { onConflict: 'email', ignoreDuplicates: true }
-    );
+    expect(neonMock).toHaveBeenCalledWith(process.env.DATABASE_URL);
+    expect(sqlMock).toHaveBeenCalledTimes(2);
+    // Second call is the INSERT with normalized email + name + source
+    const insertValues = sqlMock.mock.calls[1].slice(1);
+    expect(insertValues).toEqual(['builder@example.com', 'Alex', 'robinkwee.com/subscribe']);
   });
 
-  it('returns 503 when Supabase is not configured', async () => {
-    delete process.env.SUPABASE_URL;
+  it('falls back to POSTGRES_URL when DATABASE_URL is unset', async () => {
+    delete process.env.DATABASE_URL;
+    process.env.POSTGRES_URL = 'postgresql://user:pass@ep-fallback.aws.neon.tech/neondb';
+    sqlMock.mockResolvedValue([]);
+
+    const res = await POST(makeReq({ email: 'builder@example.com' }));
+    expect(res.status).toBe(201);
+    expect(neonMock).toHaveBeenCalledWith(process.env.POSTGRES_URL);
+  });
+
+  it('returns 503 when neither DATABASE_URL nor POSTGRES_URL is configured', async () => {
+    delete process.env.DATABASE_URL;
+    delete process.env.POSTGRES_URL;
     const res = await POST(makeReq({ email: 'builder@example.com' }));
     expect(res.status).toBe(503);
+    expect(neonMock).not.toHaveBeenCalled();
   });
 
   it('rate limits repeated requests from the same IP', async () => {
-    upsertMock.mockResolvedValue({ error: null });
+    sqlMock.mockResolvedValue([]);
     for (let i = 0; i < 5; i++) {
       const ok = await POST(makeReq({ email: `u${i}@example.com` }, '198.51.100.5'));
       expect(ok.status).toBe(201);
