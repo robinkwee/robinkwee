@@ -1,7 +1,7 @@
-import { neon } from '@neondatabase/serverless';
 import { z } from 'zod';
 import { clientIp, json, tooManyRequests } from '@/lib/http';
 import { rateLimit, rateLimitHeaders } from '@/lib/rate-limit';
+import { addSubscriber, ensureSchema, getSql } from '@/lib/subscribers';
 
 export const runtime = 'nodejs';
 
@@ -12,10 +12,6 @@ const SubscribeSchema = z.object({
 
 const LIMIT_PER_WINDOW = 5;
 const WINDOW_MS = 15 * 60 * 1000;
-
-function getDatabaseUrl(): string | undefined {
-  return process.env.DATABASE_URL || process.env.POSTGRES_URL || undefined;
-}
 
 export async function POST(req: Request) {
   const ip = clientIp(req);
@@ -40,8 +36,8 @@ export async function POST(req: Request) {
     return json({ error: first }, { status: 400, headers: rateLimitHeaders(rl) });
   }
 
-  const databaseUrl = getDatabaseUrl();
-  if (!databaseUrl) {
+  const sql = getSql();
+  if (!sql) {
     console.warn('[subscribe] DATABASE_URL / POSTGRES_URL not configured; subscription not persisted.');
     return json(
       {
@@ -55,24 +51,8 @@ export async function POST(req: Request) {
   const { email, name } = parsed.data;
 
   try {
-    const sql = neon(databaseUrl);
-
-    // Self-initializing schema so attaching Vercel Neon works with zero manual SQL.
-    await sql`
-      CREATE TABLE IF NOT EXISTS subscribers (
-        id BIGSERIAL PRIMARY KEY,
-        email TEXT NOT NULL UNIQUE,
-        name TEXT,
-        source TEXT,
-        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      )
-    `;
-
-    await sql`
-      INSERT INTO subscribers (email, name, source)
-      VALUES (${email}, ${name ?? null}, ${'robinkwee.com/subscribe'})
-      ON CONFLICT (email) DO NOTHING
-    `;
+    await ensureSchema(sql);
+    await addSubscriber(sql, email, name ?? null);
   } catch (err) {
     console.error('[subscribe] Neon insert failed:', err);
     return json(

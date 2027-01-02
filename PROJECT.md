@@ -62,6 +62,7 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   ├── bio/                 Multi-lens narrative biography (`/bio`)
 │   ├── innovations/         Living venture case studies & milestones (`/innovations`)
 │   ├── subscribe/           Essay newsletter signup (`/subscribe`)
+│   ├── unsubscribe/         Unsubscribe confirmation page (linked from emails)
 │   ├── blog/                Blog index + dynamic [slug] + rss.xml
 │   ├── log/                 Activity heatmap (workouts + habits)
 │   ├── call/                Calendly booking page
@@ -70,11 +71,15 @@ What's actively in flight right now. Update when priorities shift, not just when
 │   └── api/
 │       ├── chat/            Claude Haiku streaming chat
 │       ├── habits/          Habits read/write (Supabase)
-│       └── subscribe/       Rate-limited newsletter signup (Vercel Neon)
+│       ├── subscribe/       Rate-limited newsletter signup (Vercel Neon)
+│       ├── unsubscribe/     One-click unsubscribe (RFC 8058)
+│       └── cron/essays/     Daily job that emails new essays to subscribers
 ├── content/                 Markdown blog posts + `workouts.json` source
 ├── lib/
 │   ├── calendly.ts          Scheduling-link validation + embed params
 │   ├── innovations.ts       Structured venture & milestone data for `/innovations`
+│   ├── subscribers.ts       Essay list storage: schema, signup, unsubscribe, delivery claims
+│   ├── essay-email.ts       Which essays are due, email body, Resend batches
 │   ├── manila.ts            Manila calendar helpers
 │   ├── habits.ts            Habit grid, streaks, weekly stats
 │   ├── rate-limit.ts        Fixed-window limiter (memory / Upstash)
@@ -83,6 +88,7 @@ What's actively in flight right now. Update when priorities shift, not just when
 ├── supabase/                Schema notes
 ├── public/                  Static assets (headshot, logos, favicons)
 ├── __tests__/               Vitest unit + route tests
+├── vercel.json              Cron schedule for essay emails
 ├── .env.example             Every environment variable, documented
 ├── CHANGELOG.md             Per-release notes
 ├── PROJECT.md               ← this file
@@ -112,6 +118,8 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 - ✅ `POST /api/chat` — rate limited, roles whitelisted, message length capped.
 - ✅ `GET /api/habits`, `POST /api/habits/workout` — year bounded; the write path uses a constant-time secret comparison.
 - ✅ `POST /api/subscribe` — rate limited, Zod email validation, stores subscribers in Vercel Neon (`DATABASE_URL` / `POSTGRES_URL`, auto-creates `subscribers` table on first write).
+- 🚧 `GET /api/cron/essays` — daily at 09:00 Manila. Emails each newly published essay (dated within the last 30 days) once to everyone subscribed when sending starts, via Resend. **Won't send until `robinkwee.com` is verified in Resend and `CRON_SECRET` is set.**
+- ✅ `POST /api/unsubscribe` — one-click unsubscribe by per-subscriber token; GET only redirects to `/unsubscribe` so link scanners can't unsubscribe people.
 
 ---
 
@@ -124,6 +132,8 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 ## Known Gaps / Tech Debt
 
+- **Signups aren't confirmed by email** — anyone can enter someone else's address. Every email has an unsubscribe link, but double opt-in would be stricter.
+- **Ambiguous email sends are not retried** — if Resend times out twice, that batch is treated as sent, so a subscriber may miss an essay but never gets it twice. Logged as `[essays]`.
 - **The Calendly link is a constant in `lib/calendly.ts`** — booking works out of the box, but changing the event type means a code change or a `NEXT_PUBLIC_CALENDLY_URL` override plus a redeploy (`NEXT_PUBLIC_*` is inlined at build time).
 - **Rate limits are per-instance without Upstash** — set `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` to share counters.
 - **No Content-Security-Policy** — see Roadmap. Note the `/call` embed needs `assets.calendly.com` (script) and `calendly.com` (frame) allowed whenever one is written.
@@ -147,6 +157,7 @@ Status legend: ✅ Done · 🚧 In progress · 📋 Planned
 
 Newest first. One-line entry per change.
 
+- 2027-01-02 — Essay emails: daily cron sends new essays to subscribers through Resend, with one-click unsubscribe and `/unsubscribe`.
 - 2027-01-02 — Humanized copy across `/`, `/mission`, `/bio`, `/innovations`, `/subscribe`, and `lib/system-prompt.ts`; removed "365 days of showing up" from the landing page, bio, nav, and `/log` heading.
 - 2027-01-02 — Switched `POST /api/subscribe` to Vercel Neon (`@neondatabase/serverless`) with automatic `subscribers` table creation.
 - 2027-01-02 — Added Po-Shen-inspired vision hub pages (`/mission`, `/bio`, `/innovations`, `/subscribe`), `POST /api/subscribe`, structured `lib/innovations.ts`, and 3-way collaboration pathways on the landing page.
