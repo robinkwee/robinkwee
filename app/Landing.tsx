@@ -73,30 +73,6 @@ function ManilaClock() {
   return <span suppressHydrationWarning>{time}</span>;
 }
 
-/** Decorative activity heatmap — seeded so SSR and client render identically. */
-const HEATMAP_CELLS = (() => {
-  let s = 20260612;
-  const rand = () => {
-    s = (s * 1664525 + 1013904223) >>> 0;
-    return s / 4294967296;
-  };
-  return Array.from({ length: 182 }, () => {
-    const r = rand();
-    return r > 0.84 ? 3 : r > 0.58 ? 2 : r > 0.3 ? 1 : 0;
-  });
-})();
-
-function Heatmap() {
-  const cells = HEATMAP_CELLS;
-  return (
-    <div className="v2-heatmap" aria-hidden="true">
-      {cells.map((l, i) => (
-        <span key={i} className="v2-cell" data-l={l} />
-      ))}
-    </div>
-  );
-}
-
 export default function Landing() {
   const rootRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
@@ -228,31 +204,6 @@ export default function Landing() {
           scrollTrigger: { trigger: '.v2-ventures', start: 'top 72%' },
         });
 
-        // 365 counter
-        const numEl = root.querySelector('.v2-count-num');
-        if (numEl) {
-          const o = { v: 0 };
-          gsap.to(o, {
-            v: 365,
-            duration: 1.8,
-            ease: 'power2.out',
-            onUpdate() {
-              numEl.textContent = String(Math.round(o.v));
-            },
-            scrollTrigger: { trigger: '.v2-proof', start: 'top 70%', once: true },
-          });
-        }
-
-        // heatmap cells pop in
-        gsap.from('.v2-cell', {
-          scale: 0,
-          autoAlpha: 0,
-          duration: 0.4,
-          ease: 'power2.out',
-          stagger: { each: 0.004 },
-          scrollTrigger: { trigger: '.v2-heatmap', start: 'top 82%', once: true },
-        });
-
         // contact heading
         const big = root.querySelector('.v2-contact-big');
         if (big) {
@@ -323,8 +274,11 @@ export default function Landing() {
           Robin Kwee <span>MNL</span>
         </a>
         <nav className="v2-nav-links" aria-label="Sections">
-          <a href="#ventures">Ventures</a>
-          <a href="#proof">Proof</a>
+          <Link href="/mission">Mission</Link>
+          <Link href="/bio">Bio</Link>
+          <Link href="/innovations">Innovations</Link>
+          <Link href="/blog">Writing</Link>
+          <Link href="/subscribe">Subscribe</Link>
           <a href="#contact">Contact</a>
         </nav>
         <div className="v2-nav-meta">
@@ -374,8 +328,17 @@ export default function Landing() {
             The bigger opportunity — taking AI into the <em>physical world</em>,
           </p>
           <p className="v2-thesis-line">
-            where the gap between what AI can do and what incumbents do is <em>massive</em>.
+            where practical tools create real <em>impact</em>, <em>value</em>, and{' '}
+            <em>delight</em> for people.
           </p>
+          <div className="v2-proof-links" data-reveal>
+            <Link href="/mission" className="v2-textlink">
+              Read the mission →
+            </Link>
+            <Link href="/bio" className="v2-textlink">
+              About Robin →
+            </Link>
+          </div>
         </section>
 
         {/* MARQUEE */}
@@ -397,7 +360,9 @@ export default function Landing() {
         <section id="ventures" className="v2-ventures">
           <div className="v2-sec-head v2-mono" data-reveal>
             <span>Selected ventures</span>
-            <span>01 — 04</span>
+            <Link href="/innovations" className="v2-textlink">
+              Deep dives &amp; milestones →
+            </Link>
           </div>
           {VENTURES.map((v) => (
             <a
@@ -418,27 +383,25 @@ export default function Landing() {
           ))}
         </section>
 
-        {/* PROOF */}
-        <section id="proof" className="v2-proof">
-          <div className="v2-proof-head" data-reveal>
-            <p className="v2-kicker">Proof of work</p>
-          </div>
-          <div>
-            <span className="v2-count-num">365</span>
-            <span className="v2-count-label">
-              days of <em>showing up</em> — workouts, habits, shipped code.
-            </span>
-          </div>
-          <div data-reveal>
-            <Heatmap />
-            <div className="v2-proof-links">
-              <Link href="/log" className="v2-textlink">
-                View the log →
-              </Link>
-              <Link href="/blog" className="v2-textlink">
-                Read the writing →
-              </Link>
-            </div>
+        {/* WRITING & NOTES */}
+        <section id="writing" className="v2-thesis" aria-labelledby="writing-heading">
+          <h2 id="writing-heading" className="v2-kicker" data-reveal>
+            Writing &amp; notes
+          </h2>
+          <p className="v2-count-label" data-reveal>
+            Notes from the ground — AI in real businesses, padel in Manila, and what&apos;s
+            actually working.
+          </p>
+          <div className="v2-proof-links" data-reveal>
+            <Link href="/blog" className="v2-textlink">
+              Read the writing →
+            </Link>
+            <Link href="/subscribe" className="v2-textlink">
+              Subscribe to notes →
+            </Link>
+            <Link href="/innovations" className="v2-textlink">
+              See what we&apos;ve built →
+            </Link>
           </div>
         </section>
 
@@ -450,6 +413,26 @@ export default function Landing() {
           <h2 className="v2-contact-big">
             Let&apos;s build something with <i>weight</i>.
           </h2>
+          <div className="v2-collab-grid" data-reveal>
+            <div className="v2-collab-card">
+              <span className="v2-mono">01 · Builders</span>
+              <p>Engineers who want their code running in real clubs, offices, and businesses.</p>
+            </div>
+            <div className="v2-collab-card">
+              <span className="v2-mono">02 · Operators</span>
+              <p>
+                Business owners in the Philippines looking for practical AI tools their team will
+                actually use.
+              </p>
+            </div>
+            <div className="v2-collab-card">
+              <span className="v2-mono">03 · Community</span>
+              <p>
+                Padel in Manila, practical workshops, or comparing notes on building things that
+                help people.
+              </p>
+            </div>
+          </div>
           <div data-reveal>
             <a href="mailto:robinkwee@gmail.com" className="v2-email">
               robinkwee@gmail.com
